@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:15
+    container_name: cnca_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: cnca
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: cnca_api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    env_file:
+      - .env
+    command: npm run start:dev
+    volumes:
+      - .:/app
+    restart: always
+
+volumes:
+  postgres_data:
